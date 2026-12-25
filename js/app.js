@@ -380,6 +380,7 @@
     settingsModal: document.getElementById('modal-settings'),
     achievementsModal: document.getElementById('modal-achievements'),
     helpModal: document.getElementById('modal-help'),
+    tvModal: document.getElementById('modal-tv'),
     confirmOverlay: document.getElementById('confirm-dialog'),
     activeModal: null,
     returnModal: null,
@@ -396,7 +397,7 @@
 
       // Track return target if navigating away from Start or GameOver to secondary modals
       if (this.activeModal === this.startModal || this.activeModal === this.gameoverModal) {
-        if (modalElement === this.settingsModal || modalElement === this.helpModal || modalElement === this.achievementsModal) {
+        if (modalElement === this.settingsModal || modalElement === this.helpModal || modalElement === this.achievementsModal || modalElement === this.tvModal) {
           this.returnModal = this.activeModal;
         }
       }
@@ -425,7 +426,8 @@
         this.gameoverModal,
         this.settingsModal,
         this.achievementsModal,
-        this.helpModal
+        this.helpModal,
+        this.tvModal
       ];
       windows.forEach(w => {
         if (w) w.classList.remove('active');
@@ -2690,7 +2692,8 @@
         backdrop.addEventListener('click', () => {
           if (ModalManager.activeModal === ModalManager.settingsModal ||
               ModalManager.activeModal === ModalManager.helpModal ||
-              ModalManager.activeModal === ModalManager.achievementsModal) {
+              ModalManager.activeModal === ModalManager.achievementsModal ||
+              ModalManager.activeModal === ModalManager.tvModal) {
             ModalManager.closeDismissableModal();
           }
         });
@@ -2736,6 +2739,11 @@
         prevWidth = curWidth;
         prevHeight = curHeight;
       });
+
+      // 15. TV Play (Optional Phone Controller, js/tv-play.js)
+      if (window.TvPlay) {
+        window.TvPlay.init({ game: this, ModalManager, Toast, SoundFX, STATES, DIRECTIONS });
+      }
     }
 
     // -----------------------------------------------------------------------

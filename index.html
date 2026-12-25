@@ -38,6 +38,10 @@
       </div>
 
       <div class="header-actions">
+        <button id="btn-header-tv" class="btn-icon" aria-label="TV Play" title="TV Play" style="display: none;">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <span class="tv-dot"></span>
+        </button>
         <button id="btn-header-help" class="btn-icon" aria-label="How to Play" title="How to Play (H)">
           <i class="fa-solid fa-circle-question"></i>
         </button>
@@ -329,6 +333,9 @@
           <div class="start-secondary-links">
             <button type="button" id="btn-start-open-help" class="text-link-btn">
               <i class="fa-solid fa-circle-question"></i> How to Play & Rules
+            </button>
+            <button type="button" id="btn-start-open-tv" class="text-link-btn" style="display: none;">
+              <i class="fa-solid fa-tv"></i> TV Play with Phone
             </button>
           </div>
         </div>
@@ -780,6 +787,53 @@
         </div>
       </div>
     </div>
+
+    <!-- TV PLAY MODAL (Optional Phone Controller, js/tv-play.js) -->
+    <div id="modal-tv" class="modal-window modal-window-tv" role="dialog" aria-modal="true" aria-labelledby="tv-modal-title">
+      <div class="modal-card modal-scrollable">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h2 id="tv-modal-title" class="modal-title">TV Play</h2>
+            <p class="modal-subtitle">Watch the big screen, steer with your phone.</p>
+          </div>
+          <button id="btn-close-tv" class="btn-icon" aria-label="Close TV Play">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="tv-stage" aria-live="polite">
+            <div class="tv-visual" aria-hidden="true">
+              <i class="fa-solid fa-tv"></i>
+              <span class="tv-badge"><i id="tv-icon"></i></span>
+            </div>
+            <img id="tv-qr" class="tv-qr" alt="QR code to connect a phone">
+            <div>
+              <h3 id="tv-heading" class="tv-heading"></h3>
+              <p id="tv-text" class="tv-text"></p>
+              <p id="tv-code-row" class="tv-text tv-code-row">No camera? Open controller.plus on the phone, press ENTER CODE and type <strong id="tv-code" class="tv-code"></strong></p>
+            </div>
+          </div>
+
+          <div class="notice-box tv-disclosure">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>
+              <strong>Pairing is provided by controller.plus, an outside service.</strong>
+              Connect Phone downloads its current code, runs it in this page and opens a temporary room on its relay.
+              The relay receives the button presses, the name typed on the phone and both devices' network addresses.
+              Cloudflare servers may help to link the two directly and see those addresses too.
+              None of this happens before you press Connect Phone.
+              <a href="https://controller.plus/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="modal-footer flex-row-buttons">
+          <button type="button" id="btn-tv-secondary" class="btn btn-secondary flex-1"></button>
+          <button type="button" id="btn-tv-primary" class="btn btn-primary flex-2"></button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Custom Confirmation Dialog -->
@@ -801,6 +855,7 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Application Logic -->
+  <script src="js/tv-play.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

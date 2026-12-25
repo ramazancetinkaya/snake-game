@@ -2947,6 +2947,118 @@ kbd {
   to { opacity: 0; transform: translateY(12px); }
 }
 
+/* TV Play (Optional Phone Controller) */
+.modal-window-tv {
+  max-width: 600px;
+}
+
+.tv-stage {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.tv-visual {
+  position: relative;
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  color: var(--text-primary);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+
+.tv-badge {
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--text-inverse);
+  background: var(--text-secondary);
+  border: 3px solid var(--bg-surface);
+  border-radius: var(--radius-full);
+}
+
+.tv-qr {
+  flex-shrink: 0;
+  width: clamp(180px, 34vh, 300px);
+  aspect-ratio: 1;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.tv-heading {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.tv-text {
+  margin-top: 0.35rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.tv-code {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+}
+
+.tv-disclosure a { color: inherit; }
+
+.tv-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent-star);
+  border: 2px solid var(--bg-surface);
+  border-radius: var(--radius-full);
+}
+
+[data-tv-state='paired'] .tv-badge,
+[data-tv-state='paired'] .tv-dot { background: var(--accent-success); }
+[data-tv-state='away'] .tv-badge,
+[data-tv-state='offline'] .tv-badge { background: var(--accent-star); }
+[data-tv-state='error'] .tv-badge { background: var(--accent-danger); }
+
+[data-tv-state='invite'] .tv-visual,
+.modal-window-tv:not([data-tv-state='invite']) .tv-qr,
+.modal-window-tv:not([data-tv-state='invite']) .tv-code-row,
+[data-tv-state='invite'] .tv-disclosure,
+[data-tv-state='paired'] .tv-disclosure,
+[data-tv-state='away'] .tv-disclosure,
+[data-tv-state='offline'] .tv-disclosure { display: none; }
+
+@media (max-width: 767px) {
+  /* Phones already have touch controls */
+  #btn-start-open-tv { display: none; }
+
+  .tv-stage {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
 /* --------------------------------------------------------------------------
    17. Responsive Breakpoints
    -------------------------------------------------------------------------- */
