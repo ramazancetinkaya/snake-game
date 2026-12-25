@@ -33,6 +33,7 @@ A modern, responsive, and minimalist browser-based arcade experience crafted wit
 - [Live Demo](#live-demo)
 - [Features](#features)
 - [Controls and Shortcuts](#controls-and-shortcuts)
+- [TV Play (Optional)](#tv-play-optional)
 - [Project Structure](#project-structure)
 - [Installation](#installation)
   - [Prerequisites](#prerequisites)
@@ -98,6 +99,16 @@ Note: Directional inputs are subject to an active turn buffer. Submitting a reve
 
 ---
 
+## TV Play (Optional)
+
+Open the game on a TV or monitor, choose **TV Play with Phone** on the start screen, press **Connect Phone** and scan the QR code. The phone becomes a D-pad with Pause, Start and Restart. Its turns go through the same input queue as every other control, and keyboard and touch keep working.
+
+The game itself stays dependency-free. Pairing is provided by an outside service, [Controller+](https://controller.plus) ([privacy policy](https://controller.plus/privacy)), and nothing is requested from it until **Connect Phone** is pressed. The page then imports `https://controller.plus/sdk/src/relay-host.mjs`, which always serves their current release. To run a fixed version instead, host a copy of the SDK's `src/` folder with the game and change `SDK_URL` in `js/tv-play.js`.
+
+Run the regression tests with `node --test` (Node.js 22 or later, no packages needed).
+
+---
+
 ## Project Structure
 
 The codebase maintains strict separation of concerns across presentation, layout styling, and game runtime logic:
@@ -108,7 +119,10 @@ snake-game/
 ├── css/
 │   └── style.css         
 ├── js/
-│   └── app.js            
+│   ├── app.js
+│   └── tv-play.js
+├── tests/
+│   └── tv-play.test.mjs
 └── README.md             
 ```
 
